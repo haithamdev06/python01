@@ -3,9 +3,9 @@ import numpy as np
 
 
 def check_image(array: np.ndarray) -> None:
-    """Raise an error if the array is not an 8-bit RGB image."""
-    if not isinstance(array, np.ndarray) or array.dtype != np.uint8:
-        raise TypeError("Image must be a numpy array of uint8.")
+    """Raise an error if the array is not an RGB image."""
+    if not isinstance(array, np.ndarray):
+        raise TypeError("Image must be a numpy array.")
     if array.ndim != 3 or array.shape[2] != 3:
         raise ValueError("Image must have the shape (height, width, 3).")
 
