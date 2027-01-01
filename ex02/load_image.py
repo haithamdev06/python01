@@ -19,21 +19,15 @@ def ft_load(path: str) -> np.ndarray:
     print(f"The shape of image is: {arr.shape}")
     return arr
 
+
 def main():
-    print("--- Test 1: Valid JPEG ---")
-    print(ft_load("test.jpg"))
-
-    print("\n--- Test 2: Missing file ---")
-    try:
-        ft_load("does_not_exist.jpg")
-    except Exception as e:
-        print(f"Caught expected error: {e}")
-
-    print("\n--- Test 3: Wrong type ---")
-    try:
-        ft_load(123)
-    except Exception as e:
-        print(f"Caught expected error: {e}")
+    """Test ft_load with a valid image and with invalid inputs."""
+    for path in ("landscape.jpg", "missing.jpg", "load_image.py", 123):
+        print(f"--- {path} ---")
+        try:
+            print(ft_load(path))
+        except (TypeError, ValueError) as err:
+            print(f"{type(err).__name__}: {err}")
 
 
 if __name__ == "__main__":

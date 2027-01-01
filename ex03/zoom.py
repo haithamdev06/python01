@@ -8,7 +8,6 @@ def main():
         img = ft_load("animal.jpeg")
         print(img)
 
-        # Slice 400x400 area and keep 1 channel (shape: (400, 400, 1))
         zoomed = img[100:500, 450:850, :1]
 
         print(f"New shape after slicing: {zoomed.shape}")

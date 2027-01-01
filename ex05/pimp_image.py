@@ -1,6 +1,5 @@
 import matplotlib.pyplot as plt
 import numpy as np
-from load_image import ft_load
 
 
 def check_image(array: np.ndarray) -> None:
@@ -63,19 +62,3 @@ def ft_grey(array: np.ndarray) -> np.ndarray:
     result[:] = array.sum(axis=2, keepdims=True) / 3
     display(result, "Grey")
     return result
-
-
-def main():
-    """Load landscape.jpg and display it through every filter."""
-    try:
-        array = ft_load("landscape.jpg")
-        print(array)
-        for ft_filter in (ft_invert, ft_red, ft_green, ft_blue, ft_grey):
-            ft_filter(array)
-            print(ft_filter.__doc__)
-    except Exception as err:
-        print(f"Error: {err}")
-
-
-if __name__ == "__main__":
-    main()
